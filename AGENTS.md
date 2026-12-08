@@ -28,3 +28,5 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+Keep shared public contact, location, and hours copy in `src/lib/website-content.ts` so the header, footer, and pages stay consistent.

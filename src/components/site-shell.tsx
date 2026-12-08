@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowUpRight, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+import { ArrowUpRight, Clock3, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import type { ReactNode } from "react";
 
 import { contactDetails } from "@/lib/website-content";
@@ -34,7 +34,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
       <div className="topline">
         <div className="site-container topline-inner">
           <p>Practical help for everyday tasks.</p>
-          <span><MapPin aria-hidden="true" size={14} /> {contactDetails.city}</span>
+          <span><MapPin aria-hidden="true" size={14} /> {contactDetails.location}</span>
         </div>
       </div>
 
@@ -54,7 +54,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
               <Phone aria-hidden="true" size={15} /> {contactDetails.phone}
             </a>
             <a className="button button-primary header-cta" href={contactDetails.whatsapp} target="_blank" rel="noreferrer">
-              WhatsApp us <ArrowUpRight aria-hidden="true" size={16} />
+              Chat on WhatsApp <ArrowUpRight aria-hidden="true" size={16} />
             </a>
           </div>
 
@@ -65,6 +65,14 @@ export function SiteShell({ children }: { children: ReactNode }) {
               <a className="mobile-whatsapp" href={contactDetails.whatsapp} target="_blank" rel="noreferrer">
                 <MessageCircle aria-hidden="true" size={17} /> Chat on WhatsApp
               </a>
+              <div className="mobile-contact-links" aria-label="Direct contact">
+                <a className="mobile-contact-link" href={contactDetails.phoneLink}>
+                  <Phone aria-hidden="true" size={16} /> <span>{contactDetails.phone}</span>
+                </a>
+                <a className="mobile-contact-link" href={`mailto:${contactDetails.email}`}>
+                  <Mail aria-hidden="true" size={16} /> <span>{contactDetails.email}</span>
+                </a>
+              </div>
             </nav>
           </details>
         </div>
@@ -93,7 +101,8 @@ export function SiteShell({ children }: { children: ReactNode }) {
             <p className="footer-heading">Let’s connect</p>
             <a href={contactDetails.phoneLink}><Phone aria-hidden="true" size={15} /> {contactDetails.phone}</a>
             <a href={`mailto:${contactDetails.email}`}><Mail aria-hidden="true" size={15} /> {contactDetails.email}</a>
-            <span><MapPin aria-hidden="true" size={15} /> {contactDetails.city}</span>
+            <span><MapPin aria-hidden="true" size={15} /> {contactDetails.location}</span>
+            <span><Clock3 aria-hidden="true" size={15} /> {contactDetails.openingHours}</span>
           </div>
         </div>
         <div className="site-container footer-bottom">

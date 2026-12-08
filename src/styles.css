@@ -1226,6 +1226,23 @@ a.contact-method-card:hover {
   font-size: 0.98rem;
 }
 
+.contact-card-hours {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  margin-top: 0.65rem;
+  color: var(--foreground);
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.contact-card-hours svg {
+  flex: 0 0 auto;
+  margin-top: 0.1rem;
+  color: var(--primary);
+}
+
 .contact-card-action {
   display: inline-flex;
   align-items: center;
@@ -1245,6 +1262,13 @@ a.contact-method-card:hover {
   margin: 0.6rem 0 0;
   color: var(--muted-foreground);
   font-size: 0.9rem;
+}
+
+.contact-help > div > p.contact-visit-note {
+  margin: 0.7rem 0 0;
+  color: var(--primary);
+  font-size: 0.88rem;
+  font-weight: 700;
 }
 
 @media (max-width: 1080px) {
@@ -1351,6 +1375,37 @@ a.contact-method-card:hover {
     font-weight: 700;
   }
 
+  .mobile-contact-links {
+    display: grid;
+    gap: 0.1rem;
+    margin-top: 0.4rem;
+    border-top: 1px solid var(--border);
+    padding: 0.45rem 0.7rem 0.2rem;
+  }
+
+  .mobile-contact-link {
+    display: flex;
+    min-width: 0;
+    align-items: flex-start;
+    gap: 0.55rem;
+    padding-block: 0.4rem;
+    color: var(--muted-foreground);
+    font-size: 0.74rem;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+  }
+
+  .mobile-contact-link svg {
+    flex: 0 0 auto;
+    margin-top: 0.08rem;
+    color: var(--primary);
+  }
+
+  .mobile-contact-link span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
   .hero-section {
     min-height: 0;
     gap: 2.3rem;
@@ -1393,6 +1448,11 @@ a.contact-method-card:hover {
 
   .topline-inner {
     min-height: 34px;
+    justify-content: flex-end;
+  }
+
+  .topline p {
+    display: none;
   }
 
   .topline-inner > span {

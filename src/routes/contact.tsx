@@ -1,5 +1,5 @@
 import { Link, createFileRoute } from "@tanstack/react-router";
-import { ArrowRight, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+import { ArrowRight, Clock3, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 
 import { contactDetails } from "@/lib/website-content";
 
@@ -57,8 +57,12 @@ function ContactPage() {
         <article className="contact-method-card contact-location-card">
           <span className="contact-method-icon"><MapPin aria-hidden="true" size={21} /></span>
           <span className="card-kicker">FIND US</span>
-          <strong>{contactDetails.city}</strong>
-          <span>Message us for the exact shop location and directions.</span>
+          <strong>{contactDetails.location}</strong>
+          <span>Find us in Pipeline. Message us for the exact shop location and directions.</span>
+          <div className="contact-card-hours">
+            <Clock3 aria-hidden="true" size={16} />
+            <span>{contactDetails.openingHours}</span>
+          </div>
           <a className="contact-card-action" href={`${contactDetails.whatsapp}?text=Hello%20FRIMAT%20TECHNOLOGIES%2C%20please%20share%20your%20shop%20location.`} target="_blank" rel="noreferrer">
             Ask for directions <ArrowRight aria-hidden="true" size={16} />
           </a>
@@ -69,7 +73,8 @@ function ContactPage() {
         <div>
           <p className="eyebrow">READY WHEN YOU ARE</p>
           <h2>Printing, applications or a creative idea?</h2>
-          <p>We’re here to help make your next step easier.</p>
+          <p className="contact-visit-note">{contactDetails.walkInsNote} {contactDetails.paymentNote}</p>
+          <p>For e-Citizen, KRA, NTSA or HELB guidance, bring your national ID and relevant application or reference details. Keep passwords, PINs and one-time codes private.</p>
         </div>
         <Link className="button button-outline" to="/services">Browse our services <ArrowRight aria-hidden="true" size={17} /></Link>
       </section>
